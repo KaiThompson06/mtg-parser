@@ -8,16 +8,16 @@ from mtg_parser import Card
 def test_mixed_decklist():
     decklist = """
         1 Atraxa, Praetors' Voice
-        1 Imperial Seal
-        1 Jeweled Lotus (CMR) 319
+        1 Imperial Seal *F*
+        1 Jeweled Lotus (CMR) 319 *F*
         1 Lim-Dûl's Vault
         1 Llanowar Elves (M12) 182
         3 Brainstorm #Card Advantage #Draw
     """
     expected_cards = (
         Card("Atraxa, Praetors' Voice", 1),
-        Card("Imperial Seal", 1),
-        Card("Jeweled Lotus", 1, extension='CMR', number='319'),
+        Card("Imperial Seal", 1, foil=True),
+        Card("Jeweled Lotus", 1, extension='CMR', number='319', foil=True),
         Card("Lim-Dûl's Vault", 1),
         Card("Llanowar Elves", 1, extension='M12', number='182'),
         Card("Brainstorm", 3, tags=['card advantage', 'draw']),
@@ -51,6 +51,31 @@ def test_mixed_decklist():
         [
             Card('Imperial Seal', 1, tags=['Tutors']),
             Card('Cultivate', 1, tags=['Ramp']),
+        ],
+    ),
+    (
+        """1 Lightning Bolt *F*""",
+        [
+            Card('Lightning Bolt', 1, foil=True),
+        ],
+    ),
+    (
+        """1 Jeweled Lotus (CMR) 319 *F*""",
+        [
+            Card('Jeweled Lotus', 1, extension='CMR', number='319', foil=True),
+        ],
+    ),
+    (
+        """1 Lightning Bolt *F* #Removal""",
+        [
+            Card('Lightning Bolt', 1, foil=True, tags=['removal']),
+        ],
+    ),
+    (
+        """// Tutors
+        1 Imperial Seal *F*""",
+        [
+            Card('Imperial Seal', 1, foil=True, tags=['tutors']),
         ],
     ),
 ])

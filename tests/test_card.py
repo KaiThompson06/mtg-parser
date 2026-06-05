@@ -26,6 +26,24 @@ from mtg_parser import Card
         'name': 'Brainstorm',
         'tags': ['Instant', None, 'Card Advantage', 42],
     },
+    {
+        'quantity': 1,
+        'name': 'Lightning Bolt',
+        'foil': True,
+    },
+    {
+        'quantity': 1,
+        'name': 'Jeweled Lotus',
+        'extension': 'CMR',
+        'number': '319',
+        'foil': True,
+    },
+    {
+        'quantity': 1,
+        'name': 'Sol Ring',
+        'foil': True,
+        'tags': ['Ramp'],
+    },
 ])
 def test_card(card):
     result = Card(**card)
@@ -58,6 +76,14 @@ def test_card(card):
     (
         Card('Sol Ring', tags=['Artifact', 'Ramp']),
         Card('Sol Ring', tags=['Artifact', 'Ramp']),
+    ),
+    (
+        Card('Sol Ring', foil=True),
+        Card('Sol Ring', foil=True),
+    ),
+    (
+        Card('Sol Ring', extension='mps', number='24', foil=True),
+        Card('Sol Ring', extension='mps', number='24', foil=True),
     ),
 ])
 def test_card_strictly_equals(left, right):
