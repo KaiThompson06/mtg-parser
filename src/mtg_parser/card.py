@@ -36,12 +36,14 @@ class Card:
         quantity: int = 1,
         extension: Optional[str] = None,
         number: Optional[str] = None,
+        foil: Optional[bool] = None,
         tags: Optional[Iterable[Optional[str]]] = None,
     ):
         self.name = name
         self.quantity = int(quantity)
         self.extension = _format_extension(extension)
         self.number = _format_number(number)
+        self.foil = foil
         self.tags = _format_tags(tags)
 
     def __repr__(self) -> str:
@@ -81,6 +83,7 @@ class Card:
             self.quantity,
             self.extension or '',
             self.number or '',
+            self.foil,
             tuple(sorted(self.tags)),
         )
 
@@ -96,6 +99,9 @@ class Card:
 
         if self.number:
             yield f"{self.number}"
+
+        if self.foil:
+            yield "*F*"
 
         if self.tags:
             yield f"[{', '.join(self.tags)}]"

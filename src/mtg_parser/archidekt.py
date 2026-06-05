@@ -41,5 +41,6 @@ class ArchidektDeckParser(OnlineDeckParser[dict]):
                     card['quantity'],
                     card['card']['edition']['editioncode'],
                     card['card'].get('collectorNumber'),
+                    card.get('modifier').lower() == 'foil',
                     card['categories'],
                 )

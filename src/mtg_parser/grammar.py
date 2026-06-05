@@ -36,6 +36,9 @@ CARD_NAME = (
     .set_parse_action(' '.join)
     .set_results_name('card_name')
 )
+FOIL = (
+    Literal('*F*').set_parse_action(lambda: True).set_results_name('foil')
+)
 TAG = (
     Literal('#').suppress() +
     Optional(Literal('!')).suppress() +
@@ -47,10 +50,10 @@ MTGA_EXTENSION = (
     Literal('(').suppress() + EXTENSION + Literal(')').suppress()
 )
 MTGA_LINE = (
-    QUANTITY + CARD_NAME + MTGA_EXTENSION + COLLECTOR_NUMBER + ZeroOrMore(TAG)
+    QUANTITY + CARD_NAME + MTGA_EXTENSION + COLLECTOR_NUMBER + Optional(FOIL) + ZeroOrMore(TAG)
 )
 MTGO_LINE = (
-    QUANTITY + CARD_NAME + ZeroOrMore(TAG)
+    QUANTITY + CARD_NAME + Optional(FOIL) + ZeroOrMore(TAG)
 )
 COMMENT_LINE = (
     StringStart()

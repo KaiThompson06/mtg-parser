@@ -29,6 +29,7 @@ class MtgjsonDeckParser(OnlineDeckParser[dict]):
                 card['name'],
                 quantity=card['count'],
                 extension=card['setCode'],
+                foil=card.get('isFoil'),
                 tags=['commander'],
             )
 
@@ -37,4 +38,5 @@ class MtgjsonDeckParser(OnlineDeckParser[dict]):
                 card['name'],
                 quantity=card['count'],
                 extension=card['setCode'],
+                foil=card.get('isFoil'),
             )
