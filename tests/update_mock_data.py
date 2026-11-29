@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-import mtg_parser
+import mtg_parser_custom
 from pathlib import Path
 from .conftest import create_http_client_facade
 from .test_aetherhub import DECK_URL as aetherhub_deck_url
@@ -34,7 +34,7 @@ def update_mock_data():
     http_client.write_mocks_to(Path('tests/mocks'))
     for url in urls:
         print(f'Writing mock data for {url}...')
-        mtg_parser.parse_deck(url, http_client)
+        mtg_parser_custom.parse_deck(url, http_client)
 
 
 if __name__ == "__main__":

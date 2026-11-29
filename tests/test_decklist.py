@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 
 import pytest
-import mtg_parser
-from mtg_parser import Card
+import mtg_parser_custom
+from mtg_parser_custom import Card
 
 
 def test_mixed_decklist():
@@ -24,7 +24,7 @@ def test_mixed_decklist():
         Card("Llanowar Elves", 1, extension='M12', number='182'),
         Card("Brainstorm", 3, tags=['card advantage', 'draw']),
     )
-    parser = mtg_parser.decklist.DecklistDeckParser()
+    parser = mtg_parser_custom.decklist.DecklistDeckParser()
     cards = parser.parse_deck(decklist)
     for card, expected_card in zip(cards, expected_cards):
         assert card == expected_card
@@ -57,7 +57,7 @@ def test_mixed_decklist():
     ),
 ])
 def test_decklist_sections(string, expected):
-    parser = mtg_parser.decklist.DecklistDeckParser()
+    parser = mtg_parser_custom.decklist.DecklistDeckParser()
     result = parser.parse_deck(string)
     for card, expected_card in zip(result, expected):
         assert card == expected_card
@@ -72,6 +72,6 @@ def test_decklist_sections(string, expected):
     'https://www.mtggoldfish.com/deck/3862693',
 ])
 def test_parse_decklist_fails(decklist):
-    parser = mtg_parser.decklist.DecklistDeckParser()
+    parser = mtg_parser_custom.decklist.DecklistDeckParser()
     result = parser.parse_deck(decklist)
     assert not result or not any(result)

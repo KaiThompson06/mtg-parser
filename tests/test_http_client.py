@@ -2,7 +2,7 @@
 
 import pytest
 from unittest.mock import Mock
-from mtg_parser import HttpClientFacade
+from mtg_parser_custom import HttpClientFacade
 
 
 @pytest.mark.parametrize("method", ["get", "post"])

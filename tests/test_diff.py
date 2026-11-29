@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 
 import pytest
-import mtg_parser
+import mtg_parser_custom
 from pathlib import Path
-from mtg_parser.card import Card
+from mtg_parser_custom.card import Card
 from .test_aetherhub import DECK_URL as aetherhub_deck_url
 from .test_archidekt import DECK_URL as archidekt_deck_url
 from .test_deckstats import DECK_URL as deckstats_deck_url
@@ -66,8 +66,8 @@ def test_diff_decks(http_client_facade, deck_url):
     """
     http_client_facade.read_mocks_from(Path('tests/mocks'))
 
-    deck1 = mtg_parser.parse_deck(moxfield_deck_url, http_client_facade)
-    deck2 = mtg_parser.parse_deck(deck_url, http_client_facade)
+    deck1 = mtg_parser_custom.parse_deck(moxfield_deck_url, http_client_facade)
+    deck2 = mtg_parser_custom.parse_deck(deck_url, http_client_facade)
 
     result = compare_decks(deck1, deck2)
 

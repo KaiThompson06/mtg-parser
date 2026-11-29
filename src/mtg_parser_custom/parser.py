@@ -3,18 +3,18 @@
 from collections.abc import Iterable
 from operator import methodcaller
 from typing import Any, Optional
-from mtg_parser.card import Card
-from mtg_parser.deck_parser import BaseParser
-from mtg_parser.aetherhub import AetherhubDeckParser
-from mtg_parser.archidekt import ArchidektDeckParser
-from mtg_parser.decklist import DecklistDeckParser
-from mtg_parser.deckstats import DeckstatsDeckParser
-from mtg_parser.moxfield import MoxfieldDeckParser
-from mtg_parser.mtggoldfish import MtggoldfishDeckParser
-from mtg_parser.mtgjson import MtgjsonDeckParser
-from mtg_parser.scryfall import ScryfallDeckParser
-from mtg_parser.tappedout import TappedoutDeckParser
-from mtg_parser.tcgplayer import TcgplayerDeckParser
+from mtg_parser_custom.card import Card
+from mtg_parser_custom.deck_parser import BaseParser
+from mtg_parser_custom.aetherhub import AetherhubDeckParser
+from mtg_parser_custom.archidekt import ArchidektDeckParser
+from mtg_parser_custom.decklist import DecklistDeckParser
+from mtg_parser_custom.deckstats import DeckstatsDeckParser
+from mtg_parser_custom.moxfield import MoxfieldDeckParser
+from mtg_parser_custom.mtggoldfish import MtggoldfishDeckParser
+from mtg_parser_custom.mtgjson import MtgjsonDeckParser
+from mtg_parser_custom.scryfall import ScryfallDeckParser
+from mtg_parser_custom.tappedout import TappedoutDeckParser
+from mtg_parser_custom.tcgplayer import TcgplayerDeckParser
 
 
 __all__ = ['can_handle', 'parse_deck', 'DeckParser']

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 import pytest
-import mtg_parser
+import mtg_parser_custom
 from .utils import assert_deck_is_valid
 
 
@@ -12,6 +12,6 @@ DECK_URL = "https://infinite.tcgplayer.com/magic-the-gathering/deck/Cat-Base/465
 @pytest.mark.integration
 @pytest.mark.tcgplayer
 def test_parse_deck_no_mock(http_client_facade):
-    parser = mtg_parser.tcgplayer.TcgplayerDeckParser()
+    parser = mtg_parser_custom.tcgplayer.TcgplayerDeckParser()
     result = parser.parse_deck(DECK_URL, http_client_facade)
     assert_deck_is_valid(result)

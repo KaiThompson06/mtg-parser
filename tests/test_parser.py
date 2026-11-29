@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 import pytest
-import mtg_parser
+import mtg_parser_custom
 from pathlib import Path
 from .test_aetherhub import DECK_URL as aetherhub_deck_url
 from .test_archidekt import DECK_URL as archidekt_deck_url
@@ -32,23 +32,23 @@ TEST_DATA = [
 
 @pytest.mark.parametrize('deck_url', TEST_DATA)
 def test_can_handle_succeeds(deck_url):
-    assert mtg_parser.can_handle(deck_url)
+    assert mtg_parser_custom.can_handle(deck_url)
 
 
 @pytest.mark.parametrize('deck_url', TEST_DATA)
 def test_can_handle_fails(deck_url):
-    assert not mtg_parser.can_handle(f"https://cannot_handle_this_url?{deck_url}")
+    assert not mtg_parser_custom.can_handle(f"https://cannot_handle_this_url?{deck_url}")
 
 
 @pytest.mark.parametrize('deck_url', TEST_DATA)
 def test_parse_deck_fails(deck_url):
-    assert not mtg_parser.parse_deck(f"https://cannot_handle_this_url?{deck_url}")
+    assert not mtg_parser_custom.parse_deck(f"https://cannot_handle_this_url?{deck_url}")
 
 
 @pytest.mark.parametrize('deck_url', TEST_DATA)
 def test_parse_deck(http_client_facade, deck_url):
     http_client_facade.read_mocks_from(Path('tests/mocks'))
-    result = mtg_parser.parse_deck(deck_url, http_client_facade)
+    result = mtg_parser_custom.parse_deck(deck_url, http_client_facade)
     assert_deck_is_valid(result)
 
 
@@ -64,7 +64,7 @@ def test_parse_deck(http_client_facade, deck_url):
     """,
 ])
 def test_parse_deck_decklist(decklist):
-    result = mtg_parser.parse_deck(decklist)
+    result = mtg_parser_custom.parse_deck(decklist)
 
     assert result
     assert all(result)

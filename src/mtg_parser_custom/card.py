@@ -2,7 +2,7 @@
 
 from collections.abc import Iterable
 from typing import Optional
-from mtg_parser.utils import cleanup_str_list
+from mtg_parser_custom.utils import cleanup_str_list
 
 
 __all__ = ['Card']

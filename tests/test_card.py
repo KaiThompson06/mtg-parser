@@ -2,7 +2,7 @@
 
 import pytest
 
-from mtg_parser import Card
+from mtg_parser_custom import Card
 
 
 @pytest.mark.parametrize('card', [

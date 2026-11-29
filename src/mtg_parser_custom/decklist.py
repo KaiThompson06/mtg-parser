@@ -2,9 +2,9 @@
 
 from collections.abc import Iterable
 from typing import Any, Optional
-from mtg_parser.card import Card
-from mtg_parser.deck_parser import BaseParser
-from mtg_parser.grammar import parse_line
+from mtg_parser_custom.card import Card
+from mtg_parser_custom.deck_parser import BaseParser
+from mtg_parser_custom.grammar import parse_line
 
 
 __all__ = ['DecklistDeckParser']

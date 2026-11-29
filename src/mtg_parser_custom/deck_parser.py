@@ -3,8 +3,8 @@
 from collections.abc import Iterable
 from typing import Any, Generic, Optional, TypeVar
 from abc import ABC, abstractmethod
-from mtg_parser.card import Card
-from mtg_parser.utils import match_pattern
+from mtg_parser_custom.card import Card
+from mtg_parser_custom.utils import match_pattern
 
 
 DeckType = TypeVar("DeckType")

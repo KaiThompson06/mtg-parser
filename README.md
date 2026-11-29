@@ -79,9 +79,9 @@ To parse a decklist with `mtg_parser`, you need to provide an HTTP client that i
 
 ```python
 import requests
-import mtg_parser
+import mtg_parser_custom
 
-cards = mtg_parser.parse_deck(url, requests.Session())
+cards = mtg_parser_custom.parse_deck(url, requests.Session())
 ```
 
 For conveniency, `mtg_parser` provides an optional `HttpClientFacade` to facilitate handling of different websites with different http clients.
@@ -90,16 +90,16 @@ For conveniency, `mtg_parser` provides an optional `HttpClientFacade` to facilit
 ```python
 import cloudscraper
 import httpx
-import mtg_parser
+import mtg_parser_custom
 
-client_facade = mtg_parser.HttpClientFacade(httpx.Client(timeout=10.0))
+client_facade = mtg_parser_custom.HttpClientFacade(httpx.Client(timeout=10.0))
 client_facade.set_override('aetherhub.com', cloudscraper.create_scraper())
 client_facade.set_override('moxfield.com', httpx.Client(
     timeout=10.0,
     headers={'User-Agent': os.getenv('MOXFIELD_USER_AGENT')},
 ))
 
-cards = mtg_parser.parse_deck(url, client_facade)
+cards = mtg_parser_custom.parse_deck(url, client_facade)
 ```
 
 
@@ -115,7 +115,7 @@ class Card:
     number: Optional[str]
     tags: Iterable[str] = []
 
-cards = mtg_parser.parse_deck(url, http_client)
+cards = mtg_parser_custom.parse_deck(url, http_client)
 for card in cards:
     print(card)
 ```
@@ -126,7 +126,7 @@ for card in cards:
 `mtg_parser` can parse textual decklists in either MTGO or MTGA format
 
 ```python
-import mtg_parser
+import mtg_parser_custom
 
 decklist = """
     1 Atraxa, Praetors' Voice
@@ -137,7 +137,7 @@ decklist = """
     3 Brainstorm #Card Advantage #Draw
 """
 
-cards = mtg_parser.parse_deck(deck_list)
+cards = mtg_parser_custom.parse_deck(deck_list)
 ```
 
 ### Parsing from aetherhub.com
@@ -152,11 +152,11 @@ cards = mtg_parser.parse_deck(deck_list)
 
 ```python
 import cloudscraper
-import mtg_parser
+import mtg_parser_custom
 
 url = 'https://aetherhub.com/Deck/<deck_name>'
 
-cards = mtg_parser.parse_deck(url, cloudscraper.create_scraper())
+cards = mtg_parser_custom.parse_deck(url, cloudscraper.create_scraper())
 ```
 
 
@@ -168,11 +168,11 @@ cards = mtg_parser.parse_deck(url, cloudscraper.create_scraper())
 
 ```python
 import requests
-import mtg_parser
+import mtg_parser_custom
 
 url = 'https://www.archidekt.com/decks/<deck_id>/'
 
-cards = mtg_parser.parse_deck(url, requests.Session())
+cards = mtg_parser_custom.parse_deck(url, requests.Session())
 ```
 
 
@@ -188,11 +188,11 @@ cards = mtg_parser.parse_deck(url, requests.Session())
 
 ```python
 import cloudscraper
-import mtg_parser
+import mtg_parser_custom
 
 url = 'https://deckstats.net/decks/<user_id>/<deck_id>'
 
-cards = mtg_parser.parse_deck(url, cloudscraper.create_scraper())
+cards = mtg_parser_custom.parse_deck(url, cloudscraper.create_scraper())
 ```
 
 
@@ -211,13 +211,13 @@ cards = mtg_parser.parse_deck(url, cloudscraper.create_scraper())
 
 ```python
 import httpx
-import mtg_parser
+import mtg_parser_custom
 
 url = 'https://www.moxfield.com/decks/<deck_id>'
 
 headers = {'user-agent': '<MOXFIELD_USER_AGENT>'}
 with httpx.Client(headers=headers) as http_client:
-    cards = mtg_parser.parse_deck(url, http_client)
+    cards = mtg_parser_custom.parse_deck(url, http_client)
 ```
 
 
@@ -233,11 +233,11 @@ with httpx.Client(headers=headers) as http_client:
 
 ```python
 import cloudscraper
-import mtg_parser
+import mtg_parser_custom
 
 url = 'https://www.mtggoldfish.com/deck/<deck_id>'
 
-cards = mtg_parser.parse_deck(url, cloudscraper.create_scraper())
+cards = mtg_parser_custom.parse_deck(url, cloudscraper.create_scraper())
 ```
 
 
@@ -249,11 +249,11 @@ cards = mtg_parser.parse_deck(url, cloudscraper.create_scraper())
 
 ```python
 import requests
-import mtg_parser
+import mtg_parser_custom
 
 url = 'https://mtgjson.com/api/v5/decks/<deck_name>.json'
 
-cards = mtg_parser.parse_deck(url, requests.Session())
+cards = mtg_parser_custom.parse_deck(url, requests.Session())
 ```
 
 
@@ -265,11 +265,11 @@ cards = mtg_parser.parse_deck(url, requests.Session())
 
 ```python
 import requests
-import mtg_parser
+import mtg_parser_custom
 
 url = 'https://scryfall.com/<userid>/decks/<deck_id>/'
 
-cards = mtg_parser.parse_deck(url, requests.Session())
+cards = mtg_parser_custom.parse_deck(url, requests.Session())
 ```
 
 
@@ -281,11 +281,11 @@ cards = mtg_parser.parse_deck(url, requests.Session())
 
 ```python
 import requests
-import mtg_parser
+import mtg_parser_custom
 
 url = 'https://tappedout.net/mtg-decks/<deck_id>/'
 
-cards = mtg_parser.parse_deck(url, requests.Session())
+cards = mtg_parser_custom.parse_deck(url, requests.Session())
 ```
 
 
@@ -297,10 +297,10 @@ cards = mtg_parser.parse_deck(url, requests.Session())
 
 ```python
 import requests
-import mtg_parser
+import mtg_parser_custom
 
 url = 'https://www.tcgplayer.com/content/magic-the-gathering/deck/<deck_name>/<deck_id>'
 # or url = 'https://infinite.tcgplayer.com/magic-the-gathering/deck/<deck_name>/<deck_id>'
 
-cards = mtg_parser.parse_deck(url, requests.Session())
+cards = mtg_parser_custom.parse_deck(url, requests.Session())
 ```

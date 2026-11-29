@@ -2,7 +2,7 @@
 
 import pytest
 
-import mtg_parser
+import mtg_parser_custom
 
 from .utils import assert_objects_are_equal
 
@@ -28,7 +28,7 @@ from .utils import assert_objects_are_equal
     ("//!    test", { "comment": "test"}),
 ])
 def test_comment_markers(string: str, expected: dict[str, str]):
-    result = mtg_parser.parse_line(string)
+    result = mtg_parser_custom.parse_line(string)
 
     assert_objects_are_equal(result, expected)
 
@@ -39,7 +39,7 @@ def test_comment_markers(string: str, expected: dict[str, str]):
     ("// WORD1  WORD2  WORD3", { "comment": "WORD1  WORD2  WORD3"}),
 ])
 def test_comment_content(string: str, expected: dict[str, str]):
-    result = mtg_parser.parse_line(string)
+    result = mtg_parser_custom.parse_line(string)
 
     assert_objects_are_equal(result, expected)
 
@@ -82,7 +82,7 @@ def test_comment_content(string: str, expected: dict[str, str]):
     ),
 ])
 def test_quantity_name(string: str, expected: dict[str, str]):
-    result = mtg_parser.parse_line(string)
+    result = mtg_parser_custom.parse_line(string)
 
     assert_objects_are_equal(result, expected)
 
@@ -130,7 +130,7 @@ def test_quantity_name(string: str, expected: dict[str, str]):
     ),
 ])
 def test_quantity_name_foil(string: str, expected: dict[str, str]):
-    result = mtg_parser.parse_line(string)
+    result = mtg_parser_custom.parse_line(string)
 
     assert_objects_are_equal(result, expected)
 
@@ -178,7 +178,7 @@ def test_quantity_name_foil(string: str, expected: dict[str, str]):
     ),
 ])
 def test_quantity_name_extension(string: str, expected: dict[str, str]):
-    result = mtg_parser.parse_line(string)
+    result = mtg_parser_custom.parse_line(string)
 
     assert_objects_are_equal(result, expected)
 
@@ -231,7 +231,7 @@ def test_quantity_name_extension(string: str, expected: dict[str, str]):
     ),
 ])
 def test_quantity_name_extension_collector_number(string: str, expected: dict[str, str]):
-    result = mtg_parser.parse_line(string)
+    result = mtg_parser_custom.parse_line(string)
 
     assert_objects_are_equal(result, expected)
 
@@ -289,7 +289,7 @@ def test_quantity_name_extension_collector_number(string: str, expected: dict[st
     ),
 ])
 def test_quantity_name_extension_collector_number_tags(string: str, expected: dict[str, str]):
-    result = mtg_parser.parse_line(string)
+    result = mtg_parser_custom.parse_line(string)
 
     assert_objects_are_equal(result, expected)
 
@@ -341,6 +341,6 @@ def test_quantity_name_extension_collector_number_tags(string: str, expected: di
     ),
 ])
 def test_quantity_name_extension_collector_number_foil_tags(string: str, expected: dict[str, str]):
-    result = mtg_parser.parse_line(string)
+    result = mtg_parser_custom.parse_line(string)
 
     assert_objects_are_equal(result, expected)

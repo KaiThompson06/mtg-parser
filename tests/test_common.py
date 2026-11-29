@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 import pytest
-import mtg_parser
+import mtg_parser_custom
 from pathlib import Path
 from unittest.mock import Mock
 from .test_aetherhub import DECK_URL as aetherhub_deck_url
@@ -18,16 +18,16 @@ from .utils import assert_deck_is_valid
 
 
 TEST_DATA = [
-    (mtg_parser.aetherhub.AetherhubDeckParser, aetherhub_deck_url),
-    (mtg_parser.archidekt.ArchidektDeckParser, archidekt_deck_url),
-    (mtg_parser.deckstats.DeckstatsDeckParser, deckstats_deck_url),
-    (mtg_parser.moxfield.MoxfieldDeckParser, moxfield_deck_url),
-    (mtg_parser.mtggoldfish.MtggoldfishDeckParser, mtggoldfish_deck_url),
-    (mtg_parser.mtgjson.MtgjsonDeckParser, mtgjson_deck_url),
-    (mtg_parser.scryfall.ScryfallDeckParser, scryfall_deck_url),
-    (mtg_parser.tappedout.TappedoutDeckParser, tappedout_deck_url),
-    (mtg_parser.tcgplayer.TcgplayerDeckParser, tcgplayer_infinite_deck_url),
-    (mtg_parser.tcgplayer.TcgplayerDeckParser, tcgplayer_deck_url),
+    (mtg_parser_custom.aetherhub.AetherhubDeckParser, aetherhub_deck_url),
+    (mtg_parser_custom.archidekt.ArchidektDeckParser, archidekt_deck_url),
+    (mtg_parser_custom.deckstats.DeckstatsDeckParser, deckstats_deck_url),
+    (mtg_parser_custom.moxfield.MoxfieldDeckParser, moxfield_deck_url),
+    (mtg_parser_custom.mtggoldfish.MtggoldfishDeckParser, mtggoldfish_deck_url),
+    (mtg_parser_custom.mtgjson.MtgjsonDeckParser, mtgjson_deck_url),
+    (mtg_parser_custom.scryfall.ScryfallDeckParser, scryfall_deck_url),
+    (mtg_parser_custom.tappedout.TappedoutDeckParser, tappedout_deck_url),
+    (mtg_parser_custom.tcgplayer.TcgplayerDeckParser, tcgplayer_infinite_deck_url),
+    (mtg_parser_custom.tcgplayer.TcgplayerDeckParser, tcgplayer_deck_url),
 ]
 
 

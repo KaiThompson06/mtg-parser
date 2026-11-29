@@ -5,9 +5,9 @@ from csv import DictReader
 from io import StringIO
 from re import search
 from typing import Any, Optional
-from mtg_parser.card import Card
-from mtg_parser.deck_parser import OnlineDeckParser
-from mtg_parser.utils import build_pattern
+from mtg_parser_custom.card import Card
+from mtg_parser_custom.deck_parser import OnlineDeckParser
+from mtg_parser_custom.utils import build_pattern
 
 
 __all__ = ['ScryfallDeckParser']

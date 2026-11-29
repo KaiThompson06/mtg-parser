@@ -2,7 +2,7 @@
 
 import re
 import pytest
-import mtg_parser
+import mtg_parser_custom
 
 
 @pytest.mark.parametrize(('parameters', 'expected'), [
@@ -24,7 +24,7 @@ import mtg_parser
     ),
 ])
 def test_get_scryfall_url_no_parameters(parameters, expected):
-    result = mtg_parser.utils.get_scryfall_url(*parameters)
+    result = mtg_parser_custom.utils.get_scryfall_url(*parameters)
 
     assert result == expected
 
@@ -40,7 +40,7 @@ def test_get_scryfall_url_no_parameters(parameters, expected):
     ),
 ])
 def test_get_scryfall_url_name(parameters, expected):
-    result = mtg_parser.utils.get_scryfall_url(*parameters)
+    result = mtg_parser_custom.utils.get_scryfall_url(*parameters)
 
     assert result == expected
 
@@ -64,7 +64,7 @@ def test_get_scryfall_url_name(parameters, expected):
     ),
 ])
 def test_get_scryfall_url_name_set(parameters, expected):
-    result = mtg_parser.utils.get_scryfall_url(*parameters)
+    result = mtg_parser_custom.utils.get_scryfall_url(*parameters)
 
     assert result == expected
 
@@ -88,7 +88,7 @@ def test_get_scryfall_url_name_set(parameters, expected):
     ),
 ])
 def test_get_scryfall_url_name_set_code(parameters, expected):
-    result = mtg_parser.utils.get_scryfall_url(*parameters)
+    result = mtg_parser_custom.utils.get_scryfall_url(*parameters)
 
     assert result == expected
 
@@ -108,7 +108,7 @@ def test_get_scryfall_url_name_set_code(parameters, expected):
     ['Arcane Signet', 'p30m', '1F★'],
 ])
 def test_request_urls(http_client_facade, parameters):
-    url = mtg_parser.utils.get_scryfall_url(*parameters)
+    url = mtg_parser_custom.utils.get_scryfall_url(*parameters)
 
     http_client_facade.get(url).raise_for_status()
 
@@ -140,8 +140,8 @@ def test_build_and_match_pattern_succeeds(
     path_suffix: str,
     ):
     url = ''.join([scheme, subdomain, domain, path_prefix, deck_id, path_suffix])
-    pattern = mtg_parser.utils.build_pattern(domain, r'/decks/(?P<deck_id>[a-zA-Z0-9]+)/?')
-    assert mtg_parser.utils.match_pattern(url, pattern)
+    pattern = mtg_parser_custom.utils.build_pattern(domain, r'/decks/(?P<deck_id>[a-zA-Z0-9]+)/?')
+    assert mtg_parser_custom.utils.match_pattern(url, pattern)
 
     parsed_deck_id = re.search(pattern, url).group('deck_id')
     assert parsed_deck_id == deck_id
@@ -157,5 +157,5 @@ def test_build_and_match_pattern_succeeds(
     'test-domain.com',
 ])
 def test_build_and_match_pattern_fails(url: str, domain: str):
-    pattern = mtg_parser.utils.build_pattern(domain)
-    assert not mtg_parser.utils.match_pattern(url, pattern)
+    pattern = mtg_parser_custom.utils.build_pattern(domain)
+    assert not mtg_parser_custom.utils.match_pattern(url, pattern)
