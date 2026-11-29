@@ -48,4 +48,4 @@ class AetherhubDeckParser(OnlineDeckParser[dict]):
                 last_category = name
             elif name and quantity:
                 tags = [last_category] if last_category else None
-                yield Card(name, quantity, extension, number, tags)
+                yield Card(name, quantity, extension, number, None, tags)

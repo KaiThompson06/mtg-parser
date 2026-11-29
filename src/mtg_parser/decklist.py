@@ -56,5 +56,6 @@ class DecklistDeckParser(BaseParser):
                     line.get('quantity', 1),
                     line.get('extension'),
                     line.get('collector_number'),
+                    line.get('foil'),
                     line.get('tags'),
                 )

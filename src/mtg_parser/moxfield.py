@@ -57,4 +57,5 @@ class MoxfieldDeckParser(OnlineDeckParser[dict]):
             'quantity': card.get('quantity', 1),
             'extension': card.get('card', {}).get('set'),
             'number': card.get('card', {}).get('cn'),
+            'foil': card.get('isFoil'),
         }
