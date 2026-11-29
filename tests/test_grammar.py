@@ -33,103 +33,6 @@ def test_comment_markers(string: str, expected: dict[str, str]):
     assert_objects_are_equal(result, expected)
 
 
-@pytest.mark.parametrize('foil', [
-    ('*F*', {'foil': True}),
-])
-def test_mtgo_line_with_foil(foil):
-    quantity = ('1', {'quantity': 1})
-    card_name = ('Black Lotus', {'card_name': 'Black Lotus'})
-    symbol = mtg_parser.grammar.MTGO_LINE
-    expected = {**quantity[1], **card_name[1], **foil[1]}
-    string = f"{quantity[0]} {card_name[0]} {foil[0]}"
-
-    result = symbol.parse_string(string).asDict()
-
-    assert_objects_are_equal(result, expected)
-
-
-@pytest.mark.parametrize('quantity', [
-    ('1', {'quantity': 1}),
-])
-@pytest.mark.parametrize('card_name', [
-    ('Black Lotus', {'card_name': 'Black Lotus'}),
-])
-@pytest.mark.parametrize('foil', [
-    ('*F*', {'foil': True}),
-])
-@pytest.mark.parametrize('tags', [
-    ('#Ramp', {'tags': ['Ramp']}),
-    ('#Ramp #Card Draw', {'tags': ['Ramp', 'Card Draw']}),
-])
-def test_mtgo_line_with_foil_and_tags(quantity, card_name, foil, tags):
-    symbol = mtg_parser.grammar.MTGO_LINE
-    expected = {**quantity[1], **card_name[1], **foil[1], **tags[1]}
-    string = f"{quantity[0]} {card_name[0]} {foil[0]} {tags[0]}"
-
-    result = symbol.parse_string(string).asDict()
-
-    assert_objects_are_equal(result, expected)
-
-
-@pytest.mark.parametrize('foil', [
-    ('*F*', {'foil': True}),
-])
-def test_mtga_line_with_foil(foil):
-    quantity = ('1', {'quantity': 1})
-    card_name = ('Jeweled Lotus', {'card_name': 'Jeweled Lotus'})
-    extension = ('(CMR)', {'extension': 'CMR'})
-    collector_number = ('319', {'collector_number': '319'})
-    symbol = mtg_parser.grammar.MTGA_LINE
-    expected = {
-        **quantity[1],
-        **card_name[1],
-        **extension[1],
-        **collector_number[1],
-        **foil[1],
-    }
-    string = f"{quantity[0]} {card_name[0]} {extension[0]} {collector_number[0]} {foil[0]}"
-
-    result = symbol.parse_string(string).asDict()
-
-    assert_objects_are_equal(result, expected)
-
-
-@pytest.mark.parametrize('quantity', [
-    ('1', {'quantity': 1}),
-])
-@pytest.mark.parametrize('card_name', [
-    ('Jeweled Lotus', {'card_name': 'Jeweled Lotus'}),
-])
-@pytest.mark.parametrize('extension', [
-    ('(CMR)', {'extension': 'CMR'}),
-])
-@pytest.mark.parametrize('collector_number', [
-    ('319', {'collector_number': '319'}),
-])
-@pytest.mark.parametrize('foil', [
-    ('*F*', {'foil': True}),
-])
-@pytest.mark.parametrize('tags', [
-    ('#Ramp', {'tags': ['Ramp']}),
-    ('#Ramp #Mana', {'tags': ['Ramp', 'Mana']}),
-])
-def test_mtga_line_with_foil_and_tags(quantity, card_name, extension, collector_number, foil, tags):
-    symbol = mtg_parser.grammar.MTGA_LINE
-    expected = {
-        **quantity[1],
-        **card_name[1],
-        **extension[1],
-        **collector_number[1],
-        **foil[1],
-        **tags[1],
-    }
-    string = f"{quantity[0]} {card_name[0]} {extension[0]} {collector_number[0]} {foil[0]} {tags[0]}"
-
-    result = symbol.parse_string(string).asDict()
-
-    assert_objects_are_equal(result, expected)
-
-
 @pytest.mark.parametrize(('string', 'expected'), [
     ("// word1 word2 word3", { "comment": "word1 word2 word3"}),
     ("// word1  word2  word3", { "comment": "word1  word2  word3"}),
@@ -190,6 +93,7 @@ def test_quantity_name(string: str, expected: dict[str, str]):
         {
             "quantity": "1",
             "card_name": "Gitaxian Probe",
+            "foil": "*F*",
         },
     ),
     (
@@ -197,6 +101,7 @@ def test_quantity_name(string: str, expected: dict[str, str]):
         {
             "quantity": "1",
             "card_name": "Barkchannel Pathway // Tidechannel Pathway",
+            "foil": "*F*",
         },
     ),
     (
@@ -204,6 +109,7 @@ def test_quantity_name(string: str, expected: dict[str, str]):
         {
             "quantity": "1",
             "card_name": "Lim-Dûl's Vault",
+            "foil": "*F*",
         },
     ),
     (
@@ -211,6 +117,7 @@ def test_quantity_name(string: str, expected: dict[str, str]):
         {
             "quantity": "1",
             "card_name": "+2 Mace",
+            "foil": "*F*",
         },
     ),
     (
@@ -218,6 +125,7 @@ def test_quantity_name(string: str, expected: dict[str, str]):
         {
             "quantity": "1",
             "card_name": "Summon: G.F. Ifrit",
+            "foil": "*F*",
         },
     ),
 ])
@@ -394,6 +302,7 @@ def test_quantity_name_extension_collector_number_tags(string: str, expected: di
             "card_name": "Gitaxian Probe",
             "extension": "PLST",
             "collector_number": "NPH-35",
+            "foil": "*F*",
             "tags": [ "interaction", "free spell" ],
         },
     ),
@@ -404,6 +313,7 @@ def test_quantity_name_extension_collector_number_tags(string: str, expected: di
             "card_name": "Barkchannel Pathway // Tidechannel Pathway",
             "extension": "PKHM",
             "collector_number": "251s",
+            "foil": "*F*",
             "tags": [ "fixing", "modal" ],
         },
     ),
@@ -414,6 +324,7 @@ def test_quantity_name_extension_collector_number_tags(string: str, expected: di
             "card_name": "Lim-Dûl's Vault",
             "extension": "C13",
             "collector_number": "197",
+            "foil": "*F*",
             "tags": [ "tutor", "card advantage" ],
         },
     ),
@@ -424,6 +335,7 @@ def test_quantity_name_extension_collector_number_tags(string: str, expected: di
             "card_name": "+2 Mace",
             "extension": "AFR",
             "collector_number": "1",
+            "foil": "*F*",
             "tags": [ "boost", "equipment" ],
         },
     ),

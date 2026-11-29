@@ -58,6 +58,7 @@ def test_parse_deck(http_client_facade, deck_url):
         1 Imperial Seal
         1 Jeweled Lotus (CMR) 319
         1 Lim-Dûl's Vault
+        2 Ponder *F*
         1 Llanowar Elves (M12) 182
         3 Brainstorm #Card Advantage #Draw
     """,

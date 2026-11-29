@@ -20,6 +20,7 @@ _CARD_NAME = rf"(?P<card_name>{_CARD_ATOM}+(?:\s+{_CARD_ATOM}+)*)"
 
 _EXTENSION = r"\((?P<extension>\w+)\)"
 _COLLECTOR_NUMBER = r"(?P<collector_number>[\w-]+)"
+_FOIL = r"(?P<foil>\*F\*)"
 
 _TAGS_BLOCK = r"(?P<tags>#!?.*)"
 _TAG_SPLIT_RE = re.compile(r"#!?\s*")
@@ -28,7 +29,7 @@ _CARD_RE = re.compile(
     rf"{_START}"
     rf"{_QUANTITY}\s+{_CARD_NAME}"
     rf"(?:\s+{_EXTENSION}(?:\s+{_COLLECTOR_NUMBER})?)?"
-    rf"(?:\s\*F\*)?"
+    rf"(?:\s+{_FOIL})?"
     rf"(?:\s*{_TAGS_BLOCK})?"
     rf"{_END}",
 )
